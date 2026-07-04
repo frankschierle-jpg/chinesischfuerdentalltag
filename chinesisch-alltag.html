@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汉语日常 · Chinesisch für den Alltag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5EF;
+    --paper:#FFFFFF;
+    --ink:#1F3A5F;
+    --ink-soft:#3E5A7D;
+    --accent:#B23A2F;
+    --accent-soft:#D96F63;
+    --green:#4C7A5E;
+    --muted:#8A8271;
+    --line:#E4DFD1;
+    --shadow: 0 1px 2px rgba(31,58,95,0.06), 0 8px 24px rgba(31,58,95,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .serif{font-family:'Noto Serif SC',serif;}
+  #app{max-width:880px;margin:0 auto;padding:0 0 96px 0;min-height:100vh;position:relative;}
+
+  /* header */
+  header.top{
+    padding:28px 24px 20px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    background:var(--bg);
+    position:sticky;top:0;z-index:20;
+  }
+  .brand{display:flex;flex-direction:column;gap:2px;}
+  .brand .cn{font-family:'Noto Serif SC',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--ink);}
+  .brand .sub{font-size:12px;color:var(--muted);letter-spacing:0.4px;}
+  .daycount{
+    text-align:right;
+  }
+  .daycount .num{font-family:'Noto Serif SC',serif;font-weight:700;font-size:20px;color:var(--accent);}
+  .daycount .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+  /* brush divider */
+  .brush{width:100%;height:10px;margin:14px 0;opacity:0.55;}
+
+  main{padding:24px;}
+
+  /* nav */
+  nav.tabs{
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    display:flex;justify-content:center;
+    z-index:30;
+    box-shadow:0 -4px 16px rgba(31,58,95,0.06);
+  }
+  nav.tabs .inner{display:flex;max-width:880px;width:100%;}
+  nav.tabs button{
+    flex:1;background:none;border:none;cursor:pointer;
+    padding:12px 6px 10px 6px;
+    font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
+    color:var(--muted);letter-spacing:0.3px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    transition:color .15s ease;
+  }
+  nav.tabs button.active{color:var(--accent);}
+  nav.tabs button .ico{font-size:18px;line-height:1;}
+  nav.tabs button .underline{width:20px;height:2px;background:var(--accent);border-radius:2px;opacity:0;transition:opacity .15s ease;}
+  nav.tabs button.active .underline{opacity:1;}
+
+  /* cards */
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    padding:28px 24px;
+  }
+  .eyebrow{
+    font-size:11px;text-transform:uppercase;letter-spacing:1.4px;
+    color:var(--muted);font-weight:600;margin-bottom:14px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+  .de-text{font-family:'Noto Serif SC',serif;font-weight:600;font-size:26px;line-height:1.4;color:var(--ink);margin-bottom:4px;}
+  .cn-text{font-family:'Noto Serif SC',serif;font-weight:700;font-size:34px;line-height:1.5;color:var(--ink);margin:14px 0 4px 0;}
+  .pinyin-text{font-style:italic;font-size:17px;color:var(--ink-soft);margin-bottom:14px;letter-spacing:0.3px;}
+
+  .divider-svg{display:block;margin:16px 0;width:100%;height:8px;}
+
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+    border-radius:999px;border:none;cursor:pointer;
+    padding:12px 22px;
+    transition:transform .1s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:var(--ink-soft);}
+  .btn-accent{background:var(--accent);color:#fff;}
+  .btn-accent:hover{background:var(--accent-soft);}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+  .btn-outline:hover{border-color:var(--ink-soft);}
+  .btn-ghost{background:transparent;color:var(--muted);}
+  .btn-play{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--ink);color:#fff;border:none;cursor:pointer;
+    font-size:20px;display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(31,58,95,0.25);
+    transition:transform .12s ease;
+  }
+  .btn-play:active{transform:scale(0.92);}
+
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+  .row.between{justify-content:space-between;}
+  .row.end{justify-content:flex-end;}
+
+  .dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px;}
+  .dots .d{width:8px;height:8px;border-radius:50%;background:var(--line);}
+  .dots .d.done{background:var(--green);}
+  .dots .d.now{background:var(--accent);}
+
+  .center{text-align:center;}
+  .muted{color:var(--muted);font-size:14px;}
+
+  /* seal stamp */
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:54px;height:54px;border-radius:10px;
+    background:var(--accent);color:#fff;
+    font-family:'Noto Serif SC',serif;font-weight:700;font-size:16px;
+    transform:rotate(-4deg);
+    box-shadow:0 0 0 2px rgba(178,58,47,0.15), 0 6px 14px rgba(178,58,47,0.3);
+    border:2px solid rgba(255,255,255,0.5);
+  }
+  .seal.small{width:30px;height:30px;font-size:10px;border-radius:6px;}
+
+  /* calendar grid */
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px;}
+  .cal-cell{
+    aspect-ratio:1/1;border-radius:10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-size:12px;font-weight:600;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--paper);color:var(--ink-soft);
+    position:relative;
+  }
+  .cal-cell.locked{color:var(--line);cursor:default;background:#FBFAF7;}
+  .cal-cell.today{border-color:var(--accent);box-shadow:0 0 0 2px rgba(178,58,47,0.15);}
+  .cal-cell.done{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(-2deg);}
+  .cal-cell.avail{border-color:var(--ink-soft);}
+
+  .week-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:22px 0 6px 2px;font-weight:700;}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-bottom:20px;}
+  .stat-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;}
+  .stat-box .n{font-family:'Noto Serif SC',serif;font-weight:700;font-size:24px;color:var(--ink);}
+  .stat-box .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-top:2px;}
+
+  .theme-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .theme-bar-row .name{width:150px;font-size:13px;color:var(--ink);flex-shrink:0;}
+  .theme-bar-track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .theme-bar-fill{height:100%;background:var(--green);border-radius:4px;}
+  .theme-bar-pct{width:40px;text-align:right;font-size:12px;color:var(--muted);flex-shrink:0;}
+
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(31,58,95,0.35);
+    display:flex;align-items:flex-end;justify-content:center;z-index:50;
+  }
+  .modal-sheet{
+    background:var(--bg);width:100%;max-width:880px;
+    border-radius:20px 20px 0 0;padding:24px;max-height:85vh;overflow-y:auto;
+  }
+
+  .waiting-wrap{padding:60px 24px;text-align:center;}
+  .waiting-wrap .big-seal{
+    width:90px;height:90px;border-radius:16px;margin:0 auto 24px auto;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:36px;
+    transform:rotate(-4deg);
+    box-shadow:0 10px 24px rgba(178,58,47,0.3);
+  }
+
+  .result-item{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 0;border-bottom:1px solid var(--line);
+  }
+  .result-item:last-child{border-bottom:none;}
+  .result-item .mark{width:22px;flex-shrink:0;font-size:16px;}
+  .result-item .txt{flex:1;font-size:14px;}
+  .result-item .txt .d{color:var(--muted);font-size:12px;}
+  .result-item .txt .c{font-family:'Noto Serif SC',serif;font-weight:600;}
+
+  h2.section-title{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;margin:0 0 16px 0;color:var(--ink);}
+
+  /* streak badge */
+  .streak-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:12px;font-weight:700;color:var(--accent);
+    margin-top:2px;
+  }
+
+  /* mic / speech recognition */
+  .mic-row{margin-top:14px;}
+  .btn-mic{
+    background:var(--ink-soft);color:#fff;border:none;border-radius:999px;
+    padding:10px 18px;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;
+    cursor:pointer;transition:opacity .15s ease;
+  }
+  .btn-mic:disabled{opacity:0.65;cursor:default;}
+  .mic-feedback{margin-top:10px;font-size:13px;min-height:1px;}
+  .mic-msg{font-weight:600;}
+  .mic-msg.good{color:var(--green);}
+  .mic-msg.mid{color:#A67C1E;}
+  .mic-msg.bad{color:var(--accent);}
+  .mic-msg.warn{color:var(--muted);font-weight:500;}
+  .mic-heard{color:var(--muted);font-size:12px;margin-top:3px;}
+
+  @media(max-width:480px){
+    .cn-text{font-size:28px;}
+    .de-text{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="cn">汉语日常</div>
+      <div class="sub">Chinesisch für den Alltag &middot; 8 Wochen</div>
+    </div>
+    <div class="daycount" id="daycount-box"></div>
+  </header>
+  <main id="main"></main>
+  <nav class="tabs">
+    <div class="inner">
+      <button data-tab="heute" onclick="setTab('heute')"><span class="ico">今</span><span>Heute</span><span class="underline"></span></button>
+      <button data-tab="test" onclick="setTab('test')"><span class="ico">测</span><span>Test</span><span class="underline"></span></button>
+      <button data-tab="fortschritt" onclick="setTab('fortschritt')"><span class="ico">进</span><span>Fortschritt</span><span class="underline"></span></button>
+    </div>
+  </nav>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const THEMES = [
+{title:"Begrüßung & Höflichkeit", sentences:[
+  {de:"Hallo!",cn:"你好！",py:"Nǐ hǎo!"},
+  {de:"Guten Morgen!",cn:"早上好！",py:"Zǎoshang hǎo!"},
+  {de:"Guten Abend!",cn:"晚上好！",py:"Wǎnshang hǎo!"},
+  {de:"Wie geht es Ihnen?",cn:"你好吗？",py:"Nǐ hǎo ma?"},
+  {de:"Mir geht es gut, danke.",cn:"我很好，谢谢。",py:"Wǒ hěn hǎo, xièxie."},
+  {de:"Danke schön.",cn:"谢谢。",py:"Xièxie."},
+  {de:"Gern geschehen.",cn:"不客气。",py:"Bú kèqi."},
+  {de:"Entschuldigung.",cn:"对不起。",py:"Duìbuqǐ."},
+  {de:"Das macht nichts.",cn:"没关系。",py:"Méi guānxi."},
+  {de:"Auf Wiedersehen.",cn:"再见。",py:"Zàijiàn."},
+  {de:"Bis später.",cn:"一会儿见。",py:"Yíhuìr jiàn."},
+  {de:"Wie heißen Sie?",cn:"您贵姓？",py:"Nín guì xìng?"},
+  {de:"Ich heiße...",cn:"我叫……",py:"Wǒ jiào..."},
+  {de:"Freut mich, Sie kennenzulernen.",cn:"很高兴认识你。",py:"Hěn gāoxìng rènshi nǐ."},
+  {de:"Woher kommen Sie?",cn:"你从哪儿来？",py:"Nǐ cóng nǎr lái?"},
+  {de:"Ich komme aus Deutschland.",cn:"我来自德国。",py:"Wǒ láizì Déguó."},
+  {de:"Sprechen Sie Englisch?",cn:"你会说英语吗？",py:"Nǐ huì shuō Yīngyǔ ma?"},
+  {de:"Ich spreche nur ein wenig Chinesisch.",cn:"我只会说一点儿中文。",py:"Wǒ zhǐ huì shuō yìdiǎnr Zhōngwén."},
+  {de:"Können Sie das bitte wiederholen?",cn:"请再说一遍。",py:"Qǐng zài shuō yí biàn."},
+  {de:"Bitte sprechen Sie langsamer.",cn:"请说慢一点。",py:"Qǐng shuō màn yìdiǎn."},
+  {de:"Kein Problem.",cn:"没问题。",py:"Méi wèntí."},
+  {de:"Wie geht's?",cn:"你怎么样？",py:"Nǐ zěnmeyàng?"},
+  {de:"Alles klar?",cn:"一切都好吗？",py:"Yíqiè dōu hǎo ma?"},
+  {de:"Schönes Wetter heute, oder?",cn:"今天天气真好，对吧？",py:"Jīntiān tiānqì zhēn hǎo, duì ba?"},
+  {de:"Ja.",cn:"是的。",py:"Shì de."},
+  {de:"Nein.",cn:"不是。",py:"Bú shì."},
+  {de:"Vielleicht.",cn:"也许。",py:"Yěxǔ."},
+  {de:"Ich verstehe vollkommen.",cn:"我完全明白。",py:"Wǒ wánquán míngbai."},
+  {de:"Wie bitte?",cn:"你说什么？",py:"Nǐ shuō shénme?"},
+  {de:"Herzlichen Glückwunsch!",cn:"恭喜恭喜！",py:"Gōngxǐ gōngxǐ!"},
+  {de:"Gute Besserung!",cn:"早日康复！",py:"Zǎorì kāngfù!"},
+  {de:"Viel Glück!",cn:"祝你好运！",py:"Zhù nǐ hǎoyùn!"},
+  {de:"Schönen Tag noch!",cn:"祝你有美好的一天！",py:"Zhù nǐ yǒu měihǎo de yì tiān!"},
+  {de:"Gute Nacht!",cn:"晚安！",py:"Wǎn'ān!"},
+  {de:"Das ist sehr nett von Ihnen.",cn:"你真好。",py:"Nǐ zhēn hǎo."}
+]},
+{title:"Restaurant & Essen", sentences:[
+  {de:"Ich hätte gern eine Speisekarte.",cn:"请给我一个菜单。",py:"Qǐng gěi wǒ yí ge càidān."},
+  {de:"Ich möchte einen Tisch für zwei Personen.",cn:"我要一张两个人的桌子。",py:"Wǒ yào yì zhāng liǎng ge rén de zhuōzi."},
+  {de:"Was empfehlen Sie?",cn:"你推荐什么？",py:"Nǐ tuījiàn shénme?"},
+  {de:"Ich bin Vegetarier.",cn:"我吃素。",py:"Wǒ chī sù."},
+  {de:"Ich möchte das bestellen.",cn:"我要点这个。",py:"Wǒ yào diǎn zhège."},
+  {de:"Nicht zu scharf, bitte.",cn:"请不要太辣。",py:"Qǐng búyào tài là."},
+  {de:"Ein Glas Wasser, bitte.",cn:"请给我一杯水。",py:"Qǐng gěi wǒ yì bēi shuǐ."},
+  {de:"Die Rechnung, bitte.",cn:"买单，谢谢。",py:"Mǎidān, xièxie."},
+  {de:"Das schmeckt sehr gut.",cn:"很好吃。",py:"Hěn hǎochī."},
+  {de:"Ich bin satt.",cn:"我吃饱了。",py:"Wǒ chībǎo le."},
+  {de:"Können Sie das einpacken?",cn:"可以打包吗？",py:"Kěyǐ dǎbāo ma?"},
+  {de:"Haben Sie Kaffee?",cn:"有咖啡吗？",py:"Yǒu kāfēi ma?"},
+  {de:"Ich bin allergisch gegen Erdnüsse.",cn:"我对花生过敏。",py:"Wǒ duì huāshēng guòmǐn."},
+  {de:"Wo ist die Toilette?",cn:"洗手间在哪里？",py:"Xǐshǒujiān zài nǎlǐ?"},
+  {de:"Kann ich mit Karte bezahlen?",cn:"可以刷卡吗？",py:"Kěyǐ shuākǎ ma?"},
+  {de:"Kann ich mit WeChat bezahlen?",cn:"可以用微信支付吗？",py:"Kěyǐ yòng Wēixìn zhīfù ma?"},
+  {de:"Es war köstlich.",cn:"太好吃了。",py:"Tài hǎochī le."},
+  {de:"Ich möchte noch etwas Reis.",cn:"我还要一些米饭。",py:"Wǒ hái yào yìxiē mǐfàn."},
+  {de:"Ist das scharf?",cn:"这个辣不辣？",py:"Zhège là bú là?"},
+  {de:"Können wir noch eine Gabel bekommen?",cn:"可以再给一个叉子吗？",py:"Kěyǐ zài gěi yí ge chāzi ma?"},
+  {de:"Guten Appetit!",cn:"慢慢吃！",py:"Màn màn chī!"},
+  {de:"Ich habe Hunger.",cn:"我饿了。",py:"Wǒ è le."},
+  {de:"Ich habe Durst.",cn:"我渴了。",py:"Wǒ kě le."},
+  {de:"Was für Getränke haben Sie?",cn:"你们有什么饮料？",py:"Nǐmen yǒu shénme yǐnliào?"},
+  {de:"Ein Bier, bitte.",cn:"请给我一杯啤酒。",py:"Qǐng gěi wǒ yì bēi píjiǔ."},
+  {de:"Ich möchte Tee.",cn:"我要喝茶。",py:"Wǒ yào hē chá."},
+  {de:"Das ist zu süß.",cn:"太甜了。",py:"Tài tián le."},
+  {de:"Kann ich Stäbchen bekommen?",cn:"可以给我筷子吗？",py:"Kěyǐ gěi wǒ kuàizi ma?"},
+  {de:"Wie isst man das?",cn:"这个怎么吃？",py:"Zhège zěnme chī?"},
+  {de:"Ich probiere das zum ersten Mal.",cn:"我第一次尝试这个。",py:"Wǒ dì-yī cì chángshì zhège."},
+  {de:"Ist das Fleisch oder Fisch?",cn:"这是肉还是鱼？",py:"Zhè shì ròu háishi yú?"},
+  {de:"Ich möchte etwas Süßes.",cn:"我想要一些甜点。",py:"Wǒ xiǎng yào yìxiē tiándiǎn."},
+  {de:"Wo kann ich Streetfood finden?",cn:"哪里可以找到街头小吃？",py:"Nǎlǐ kěyǐ zhǎodào jiētóu xiǎochī?"},
+  {de:"Können wir getrennt bezahlen?",cn:"可以分开付款吗？",py:"Kěyǐ fēnkāi fùkuǎn ma?"},
+  {de:"Danke für das Essen.",cn:"谢谢款待。",py:"Xièxie kuǎndài."}
+]},
+{title:"Unterwegs & Verkehr", sentences:[
+  {de:"Wie komme ich zum Bahnhof?",cn:"火车站怎么走？",py:"Huǒchēzhàn zěnme zǒu?"},
+  {de:"Bitte bringen Sie mich zu diesem Ort.",cn:"请带我去这个地方。",py:"Qǐng dài wǒ qù zhège dìfang."},
+  {de:"Wie weit ist es von hier?",cn:"从这里有多远？",py:"Cóng zhèlǐ yǒu duō yuǎn?"},
+  {de:"Wie lange dauert die Fahrt?",cn:"要多长时间？",py:"Yào duō cháng shíjiān?"},
+  {de:"Können Sie hier anhalten?",cn:"可以停在这里吗？",py:"Kěyǐ tíng zài zhèlǐ ma?"},
+  {de:"Was kostet die Fahrt?",cn:"车费多少钱？",py:"Chēfèi duōshao qián?"},
+  {de:"Ich brauche ein Taxi.",cn:"我需要一辆出租车。",py:"Wǒ xūyào yí liàng chūzūchē."},
+  {de:"Wo ist die U-Bahn-Station?",cn:"地铁站在哪里？",py:"Dìtiězhàn zài nǎlǐ?"},
+  {de:"Welche Linie fährt zum Flughafen?",cn:"哪条线去机场？",py:"Nǎ tiáo xiàn qù jīchǎng?"},
+  {de:"Ich habe mich verlaufen.",cn:"我迷路了。",py:"Wǒ mílù le."},
+  {de:"Bitte warten Sie einen Moment.",cn:"请等一下。",py:"Qǐng děng yíxià."},
+  {de:"Ist dieser Sitz frei?",cn:"这个座位有人吗？",py:"Zhège zuòwèi yǒu rén ma?"},
+  {de:"Ich möchte hier aussteigen.",cn:"我要在这里下车。",py:"Wǒ yào zài zhèlǐ xiàchē."},
+  {de:"Wann fährt der nächste Bus?",cn:"下一班公交车什么时候来？",py:"Xià yì bān gōngjiāochē shénme shíhou lái?"},
+  {de:"Bitte langsamer fahren.",cn:"请开慢一点。",py:"Qǐng kāi màn yìdiǎn."},
+  {de:"Wo kann ich ein Fahrrad mieten?",cn:"哪里可以租自行车？",py:"Nǎlǐ kěyǐ zū zìxíngchē?"},
+  {de:"Der Verkehr ist sehr stark.",cn:"交通很堵。",py:"Jiāotōng hěn dǔ."},
+  {de:"Wie viele Stationen noch?",cn:"还有几站？",py:"Hái yǒu jǐ zhàn?"},
+  {de:"Ich muss umsteigen.",cn:"我需要换乘。",py:"Wǒ xūyào huànchéng."},
+  {de:"Können Sie mir helfen, ein Ticket zu kaufen?",cn:"能帮我买票吗？",py:"Néng bāng wǒ mǎi piào ma?"},
+  {de:"Gute Fahrt!",cn:"一路平安！",py:"Yílù píng'ān!"},
+  {de:"Ich möchte einen Fahrschein kaufen.",cn:"我想买一张车票。",py:"Wǒ xiǎng mǎi yì zhāng chēpiào."},
+  {de:"Ist das der richtige Bahnsteig?",cn:"这是正确的站台吗？",py:"Zhè shì zhèngquè de zhàntái ma?"},
+  {de:"Wo ist die Gepäckausgabe?",cn:"行李提取处在哪里？",py:"Xínglǐ tíqǔ chù zài nǎlǐ?"},
+  {de:"Ich habe meinen Flug verpasst.",cn:"我错过了航班。",py:"Wǒ cuòguò le hángbān."},
+  {de:"Wo kann ich einen Mietwagen bekommen?",cn:"哪里可以租车？",py:"Nǎlǐ kěyǐ zūchē?"},
+  {de:"Muss ich hier umsteigen?",cn:"我需要在这里换乘吗？",py:"Wǒ xūyào zài zhèlǐ huànchéng ma?"},
+  {de:"Wie viel kostet ein Einzelticket?",cn:"单程票多少钱？",py:"Dānchéng piào duōshao qián?"},
+  {de:"Ich brauche eine Fahrkarte nach Shanghai.",cn:"我需要一张去上海的票。",py:"Wǒ xūyào yì zhāng qù Shànghǎi de piào."},
+  {de:"Die Straße ist gesperrt.",cn:"这条路封闭了。",py:"Zhè tiáo lù fēngbì le."},
+  {de:"Können Sie mir den Weg zeigen?",cn:"你能给我指路吗？",py:"Nǐ néng gěi wǒ zhǐlù ma?"},
+  {de:"Bitte fahren Sie schneller.",cn:"请开快一点。",py:"Qǐng kāi kuài yìdiǎn."},
+  {de:"Wo ist der Parkplatz?",cn:"停车场在哪里？",py:"Tíngchēchǎng zài nǎlǐ?"},
+  {de:"Ich steige am Flughafen aus.",cn:"我在机场下车。",py:"Wǒ zài jīchǎng xiàchē."},
+  {de:"Sicherheitsgurt anlegen, bitte.",cn:"请系好安全带。",py:"Qǐng jìhǎo ānquándài."}
+]},
+{title:"Einkaufen & Bezahlen", sentences:[
+  {de:"Wie viel kostet das?",cn:"这个多少钱？",py:"Zhège duōshao qián?"},
+  {de:"Das ist zu teuer.",cn:"太贵了。",py:"Tài guì le."},
+  {de:"Können Sie den Preis senken?",cn:"可以便宜一点吗？",py:"Kěyǐ piányi yìdiǎn ma?"},
+  {de:"Ich möchte das kaufen.",cn:"我要买这个。",py:"Wǒ yào mǎi zhège."},
+  {de:"Haben Sie das in einer anderen Größe?",cn:"有别的尺码吗？",py:"Yǒu bié de chǐmǎ ma?"},
+  {de:"Kann ich das anprobieren?",cn:"可以试一下吗？",py:"Kěyǐ shì yíxià ma?"},
+  {de:"Ich schaue mich nur um.",cn:"我只是看看。",py:"Wǒ zhǐshì kànkan."},
+  {de:"Nehmen Sie Bargeld?",cn:"收现金吗？",py:"Shōu xiànjīn ma?"},
+  {de:"Kann ich mit Alipay bezahlen?",cn:"可以用支付宝付款吗？",py:"Kěyǐ yòng Zhīfùbǎo fùkuǎn ma?"},
+  {de:"Ich hätte gern eine Tüte.",cn:"我要一个袋子。",py:"Wǒ yào yí ge dàizi."},
+  {de:"Haben Sie das in Rot?",cn:"有红色的吗？",py:"Yǒu hóngsè de ma?"},
+  {de:"Wo ist die Kasse?",cn:"收银台在哪里？",py:"Shōuyíntái zài nǎlǐ?"},
+  {de:"Kann ich eine Quittung bekommen?",cn:"可以给我发票吗？",py:"Kěyǐ gěi wǒ fāpiào ma?"},
+  {de:"Ich möchte das zurückgeben.",cn:"我要退货。",py:"Wǒ yào tuìhuò."},
+  {de:"Gibt es hier einen Supermarkt?",cn:"这附近有超市吗？",py:"Zhè fùjìn yǒu chāoshì ma?"},
+  {de:"Wann schließt der Laden?",cn:"商店几点关门？",py:"Shāngdiàn jǐ diǎn guānmén?"},
+  {de:"Ich brauche das nicht mehr.",cn:"我不需要了。",py:"Wǒ bù xūyào le."},
+  {de:"Nur mal gucken, danke.",cn:"随便看看，谢谢。",py:"Suíbiàn kànkan, xièxie."},
+  {de:"Haben Sie Wechselgeld?",cn:"有零钱吗？",py:"Yǒu língqián ma?"},
+  {de:"Ich nehme dieses hier.",cn:"我要这一个。",py:"Wǒ yào zhè yí ge."},
+  {de:"Vielen Dank für Ihre Hilfe.",cn:"谢谢你的帮助。",py:"Xièxie nǐ de bāngzhù."},
+  {de:"Haben Sie das in einer anderen Farbe?",cn:"有别的颜色吗？",py:"Yǒu bié de yánsè ma?"},
+  {de:"Ist das aus echtem Leder?",cn:"这是真皮的吗？",py:"Zhè shì zhēnpí de ma?"},
+  {de:"Ich brauche Batterien.",cn:"我需要电池。",py:"Wǒ xūyào diànchí."},
+  {de:"Wo finde ich Souvenirs?",cn:"哪里能找到纪念品？",py:"Nǎlǐ néng zhǎodào jìniànpǐn?"},
+  {de:"Gibt es einen Rabatt?",cn:"有折扣吗？",py:"Yǒu zhékòu ma?"},
+  {de:"Das gefällt mir sehr.",cn:"我很喜欢这个。",py:"Wǒ hěn xǐhuan zhège."},
+  {de:"Kann ich es online bestellen?",cn:"可以在网上订购吗？",py:"Kěyǐ zài wǎngshàng dìnggòu ma?"},
+  {de:"Wie ist die Öffnungszeit?",cn:"营业时间是几点？",py:"Yíngyè shíjiān shì jǐ diǎn?"},
+  {de:"Ich brauche eine SIM-Karte.",cn:"我需要一张手机卡。",py:"Wǒ xūyào yì zhāng shǒujī kǎ."},
+  {de:"Wo ist der nächste Geldautomat?",cn:"最近的取款机在哪里？",py:"Zuìjìn de qǔkuǎnjī zài nǎlǐ?"},
+  {de:"Ich zahle in bar.",cn:"我付现金。",py:"Wǒ fù xiànjīn."},
+  {de:"Kann ich das umtauschen?",cn:"可以换货吗？",py:"Kěyǐ huànhuò ma?"},
+  {de:"Ist der Preis fest?",cn:"价格固定吗？",py:"Jiàgé gùdìng ma?"},
+  {de:"Das reicht, danke.",cn:"够了，谢谢。",py:"Gòu le, xièxie."}
+]},
+{title:"Hotel & Unterkunft", sentences:[
+  {de:"Ich habe ein Zimmer reserviert.",cn:"我预订了一个房间。",py:"Wǒ yùdìng le yí ge fángjiān."},
+  {de:"Ich möchte einchecken.",cn:"我要办理入住。",py:"Wǒ yào bànlǐ rùzhù."},
+  {de:"Wie lange bleiben Sie?",cn:"你要住多久？",py:"Nǐ yào zhù duō jiǔ?"},
+  {de:"Ich bleibe drei Nächte.",cn:"我住三个晚上。",py:"Wǒ zhù sān ge wǎnshang."},
+  {de:"Kann ich das Zimmer sehen?",cn:"可以看一下房间吗？",py:"Kěyǐ kàn yíxià fángjiān ma?"},
+  {de:"Gibt es kostenloses WLAN?",cn:"有免费WiFi吗？",py:"Yǒu miǎnfèi WiFi ma?"},
+  {de:"Wie ist das Passwort?",cn:"密码是什么？",py:"Mìmǎ shì shénme?"},
+  {de:"Wo ist der Fahrstuhl?",cn:"电梯在哪里？",py:"Diàntī zài nǎlǐ?"},
+  {de:"Ich möchte auschecken.",cn:"我要退房。",py:"Wǒ yào tuìfáng."},
+  {de:"Können Sie mein Gepäck aufbewahren?",cn:"可以帮我保管行李吗？",py:"Kěyǐ bāng wǒ bǎoguǎn xínglǐ ma?"},
+  {de:"Die Klimaanlage funktioniert nicht.",cn:"空调坏了。",py:"Kōngtiáo huài le."},
+  {de:"Ich brauche noch ein Handtuch.",cn:"我需要一条毛巾。",py:"Wǒ xūyào yì tiáo máojīn."},
+  {de:"Gibt es ein Frühstück?",cn:"有早餐吗？",py:"Yǒu zǎocān ma?"},
+  {de:"Um wie viel Uhr gibt es Frühstück?",cn:"早餐几点开始？",py:"Zǎocān jǐ diǎn kāishǐ?"},
+  {de:"Ich habe meinen Schlüssel verloren.",cn:"我把钥匙弄丢了。",py:"Wǒ bǎ yàoshi nòngdiū le."},
+  {de:"Können Sie mir ein Taxi rufen?",cn:"可以帮我叫出租车吗？",py:"Kěyǐ bāng wǒ jiào chūzūchē ma?"},
+  {de:"Das Zimmer ist zu laut.",cn:"房间太吵了。",py:"Fángjiān tài chǎo le."},
+  {de:"Kann ich später auschecken?",cn:"可以晚一点退房吗？",py:"Kěyǐ wǎn yìdiǎn tuìfáng ma?"},
+  {de:"Wo finde ich ein Reisebüro?",cn:"哪里有旅行社？",py:"Nǎlǐ yǒu lǚxíngshè?"},
+  {de:"Wie ist die Zimmernummer?",cn:"房间号是多少？",py:"Fángjiān hào shì duōshao?"},
+  {de:"Ich hätte gern eine Rechnung.",cn:"我要一张发票。",py:"Wǒ yào yì zhāng fāpiào."},
+  {de:"Gibt es Zimmerservice?",cn:"有客房服务吗？",py:"Yǒu kèfáng fúwù ma?"},
+  {de:"Ich brauche ein extra Kissen.",cn:"我需要一个额外的枕头。",py:"Wǒ xūyào yí ge éwài de zhěntou."},
+  {de:"Wie ist das WLAN-Passwort?",cn:"WiFi密码是多少？",py:"WiFi mìmǎ shì duōshao?"},
+  {de:"Kann ich das Zimmer wechseln?",cn:"可以换个房间吗？",py:"Kěyǐ huàn ge fángjiān ma?"},
+  {de:"Es gibt kein warmes Wasser.",cn:"没有热水。",py:"Méiyǒu rèshuǐ."},
+  {de:"Bitte reinigen Sie mein Zimmer.",cn:"请打扫我的房间。",py:"Qǐng dǎsǎo wǒ de fángjiān."},
+  {de:"Wo kann ich Wäsche waschen lassen?",cn:"哪里可以洗衣服？",py:"Nǎlǐ kěyǐ xǐ yīfu?"},
+  {de:"Gibt es einen Safe im Zimmer?",cn:"房间里有保险箱吗？",py:"Fángjiān lǐ yǒu bǎoxiǎnxiāng ma?"},
+  {de:"Ich möchte eine Nacht verlängern.",cn:"我想多住一晚。",py:"Wǒ xiǎng duō zhù yì wǎn."},
+  {de:"Wann ist die Checkout-Zeit?",cn:"退房时间是几点？",py:"Tuìfáng shíjiān shì jǐ diǎn?"},
+  {de:"Bitte wecken Sie mich um sieben Uhr.",cn:"请在七点叫醒我。",py:"Qǐng zài qī diǎn jiàoxǐng wǒ."},
+  {de:"Gibt es einen Fitnessraum?",cn:"有健身房吗？",py:"Yǒu jiànshēnfáng ma?"},
+  {de:"Ist Frühstück im Preis inbegriffen?",cn:"早餐包含在价格里吗？",py:"Zǎocān bāohán zài jiàgé lǐ ma?"},
+  {de:"Vielen Dank für den angenehmen Aufenthalt.",cn:"谢谢，住得很愉快。",py:"Xièxie, zhù de hěn yúkuài."}
+]},
+{title:"Smalltalk & Kennenlernen", sentences:[
+  {de:"Was machen Sie beruflich?",cn:"你是做什么工作的？",py:"Nǐ shì zuò shénme gōngzuò de?"},
+  {de:"Ich bin Tourist.",cn:"我是游客。",py:"Wǒ shì yóukè."},
+  {de:"Ich arbeite hier.",cn:"我在这里工作。",py:"Wǒ zài zhèlǐ gōngzuò."},
+  {de:"Wie alt sind Sie?",cn:"你多大了？",py:"Nǐ duō dà le?"},
+  {de:"Ich bin 30 Jahre alt.",cn:"我三十岁。",py:"Wǒ sānshí suì."},
+  {de:"Sind Sie verheiratet?",cn:"你结婚了吗？",py:"Nǐ jiéhūn le ma?"},
+  {de:"Haben Sie Kinder?",cn:"你有孩子吗？",py:"Nǐ yǒu háizi ma?"},
+  {de:"Das ist sehr interessant.",cn:"这很有意思。",py:"Zhè hěn yǒu yìsi."},
+  {de:"Wie gefällt Ihnen China?",cn:"你觉得中国怎么样？",py:"Nǐ juéde Zhōngguó zěnmeyàng?"},
+  {de:"Ich mag China sehr.",cn:"我很喜欢中国。",py:"Wǒ hěn xǐhuan Zhōngguó."},
+  {de:"Das Essen hier ist köstlich.",cn:"这里的菜很好吃。",py:"Zhèlǐ de cài hěn hǎochī."},
+  {de:"Wie ist das Wetter heute?",cn:"今天天气怎么样？",py:"Jīntiān tiānqì zěnmeyàng?"},
+  {de:"Es ist sehr heiß heute.",cn:"今天很热。",py:"Jīntiān hěn rè."},
+  {de:"Wollen wir Kontakt austauschen?",cn:"我们加个联系方式吧。",py:"Wǒmen jiā ge liánxì fāngshì ba."},
+  {de:"Haben Sie WeChat?",cn:"你有微信吗？",py:"Nǐ yǒu Wēixìn ma?"},
+  {de:"Es war schön, mit Ihnen zu sprechen.",cn:"跟你聊天很开心。",py:"Gēn nǐ liáotiān hěn kāixīn."},
+  {de:"Wir sehen uns bald wieder.",cn:"我们很快再见。",py:"Wǒmen hěn kuài zàijiàn."},
+  {de:"Das ist wirklich lustig.",cn:"真有意思。",py:"Zhēn yǒu yìsi."},
+  {de:"Ich verstehe.",cn:"我明白了。",py:"Wǒ míngbai le."},
+  {de:"Ich verstehe nicht.",cn:"我不明白。",py:"Wǒ bù míngbai."},
+  {de:"Können Sie mir das erklären?",cn:"你能给我解释一下吗？",py:"Nǐ néng gěi wǒ jiěshì yíxià ma?"},
+  {de:"Was sind Ihre Hobbys?",cn:"你有什么爱好？",py:"Nǐ yǒu shénme àihào?"},
+  {de:"Ich mag Reisen.",cn:"我喜欢旅行。",py:"Wǒ xǐhuan lǚxíng."},
+  {de:"Woher wissen Sie das?",cn:"你怎么知道的？",py:"Nǐ zěnme zhīdào de?"},
+  {de:"Das ist eine gute Frage.",cn:"这是个好问题。",py:"Zhè shì ge hǎo wèntí."},
+  {de:"Ich stimme zu.",cn:"我同意。",py:"Wǒ tóngyì."},
+  {de:"Ich bin anderer Meinung.",cn:"我不同意。",py:"Wǒ bù tóngyì."},
+  {de:"Wie lange sind Sie schon hier?",cn:"你在这里多久了？",py:"Nǐ zài zhèlǐ duō jiǔ le?"},
+  {de:"Ich bin seit einer Woche hier.",cn:"我在这里一个星期了。",py:"Wǒ zài zhèlǐ yí ge xīngqī le."},
+  {de:"Welche Sprachen sprechen Sie?",cn:"你会说什么语言？",py:"Nǐ huì shuō shénme yǔyán?"},
+  {de:"Das klingt gut.",cn:"听起来不错。",py:"Tīng qǐlai búcuò."},
+  {de:"Kein Wunder!",cn:"难怪！",py:"Nánguài!"},
+  {de:"Wirklich?",cn:"真的吗？",py:"Zhēn de ma?"},
+  {de:"Das glaube ich nicht.",cn:"我不相信。",py:"Wǒ bù xiāngxìn."},
+  {de:"Machen wir ein Foto zusammen!",cn:"我们一起拍张照吧！",py:"Wǒmen yìqǐ pāi zhāng zhào ba!"}
+]},
+{title:"Notfall & Hilfe", sentences:[
+  {de:"Hilfe!",cn:"救命！",py:"Jiùmìng!"},
+  {de:"Ich brauche einen Arzt.",cn:"我需要看医生。",py:"Wǒ xūyào kàn yīshēng."},
+  {de:"Rufen Sie bitte einen Krankenwagen.",cn:"请叫救护车。",py:"Qǐng jiào jiùhùchē."},
+  {de:"Wo ist das nächste Krankenhaus?",cn:"最近的医院在哪里？",py:"Zuìjìn de yīyuàn zài nǎlǐ?"},
+  {de:"Mir ist schlecht.",cn:"我不舒服。",py:"Wǒ bù shūfu."},
+  {de:"Ich habe Kopfschmerzen.",cn:"我头疼。",py:"Wǒ tóuténg."},
+  {de:"Ich habe Bauchschmerzen.",cn:"我肚子疼。",py:"Wǒ dùzi téng."},
+  {de:"Ich bin allergisch gegen dieses Medikament.",cn:"我对这个药过敏。",py:"Wǒ duì zhège yào guòmǐn."},
+  {de:"Ich habe meinen Pass verloren.",cn:"我的护照丢了。",py:"Wǒ de hùzhào diū le."},
+  {de:"Rufen Sie bitte die Polizei.",cn:"请报警。",py:"Qǐng bàojǐng."},
+  {de:"Ich wurde bestohlen.",cn:"我被偷了。",py:"Wǒ bèi tōu le."},
+  {de:"Wo ist die Botschaft?",cn:"大使馆在哪里？",py:"Dàshǐguǎn zài nǎlǐ?"},
+  {de:"Kann ich Ihr Telefon benutzen?",cn:"可以借用一下你的手机吗？",py:"Kěyǐ jièyòng yíxià nǐ de shǒujī ma?"},
+  {de:"Bitte helfen Sie mir.",cn:"请帮帮我。",py:"Qǐng bāngbang wǒ."},
+  {de:"Ich habe mich verletzt.",cn:"我受伤了。",py:"Wǒ shòushāng le."},
+  {de:"Gibt es hier eine Apotheke?",cn:"这附近有药店吗？",py:"Zhè fùjìn yǒu yàodiàn ma?"},
+  {de:"Ich brauche Reiseversicherung.",cn:"我需要旅行保险。",py:"Wǒ xūyào lǚxíng bǎoxiǎn."},
+  {de:"Es ist ein Notfall.",cn:"这是紧急情况。",py:"Zhè shì jǐnjí qíngkuàng."},
+  {de:"Ich fühle mich besser.",cn:"我感觉好一些了。",py:"Wǒ gǎnjué hǎo yìxiē le."},
+  {de:"Danke, dass Sie mir geholfen haben.",cn:"谢谢你帮助我。",py:"Xièxie nǐ bāngzhù wǒ."},
+  {de:"Alles in Ordnung.",cn:"一切都好。",py:"Yíqiè dōu hǎo."},
+  {de:"Ich habe Fieber.",cn:"我发烧了。",py:"Wǒ fāshāo le."},
+  {de:"Ich habe mich erkältet.",cn:"我感冒了。",py:"Wǒ gǎnmào le."},
+  {de:"Ich brauche ein Schmerzmittel.",cn:"我需要止疼药。",py:"Wǒ xūyào zhǐténgyào."},
+  {de:"Ist hier in der Nähe ein Zahnarzt?",cn:"附近有牙医吗？",py:"Fùjìn yǒu yáyī ma?"},
+  {de:"Meine Tasche wurde gestohlen.",cn:"我的包被偷了。",py:"Wǒ de bāo bèi tōu le."},
+  {de:"Ich habe mein Handy verloren.",cn:"我的手机丢了。",py:"Wǒ de shǒujī diū le."},
+  {de:"Können Sie mir eine Adresse aufschreiben?",cn:"你能帮我写下地址吗？",py:"Nǐ néng bāng wǒ xiěxià dìzhǐ ma?"},
+  {de:"Ich brauche Hilfe bei der Übersetzung.",cn:"我需要翻译帮助。",py:"Wǒ xūyào fānyì bāngzhù."},
+  {de:"Wo ist die nächste Polizeiwache?",cn:"最近的警察局在哪里？",py:"Zuìjìn de jǐngchájú zài nǎlǐ?"},
+  {de:"Ich fühle mich nicht sicher.",cn:"我觉得不安全。",py:"Wǒ juéde bù ānquán."},
+  {de:"Bitte bringen Sie mich ins Krankenhaus.",cn:"请带我去医院。",py:"Qǐng dài wǒ qù yīyuàn."},
+  {de:"Ich habe eine Versicherung.",cn:"我有保险。",py:"Wǒ yǒu bǎoxiǎn."},
+  {de:"Machen Sie sich keine Sorgen.",cn:"别担心。",py:"Bié dānxīn."},
+  {de:"Es ist nichts Ernstes.",cn:"没什么大不了的。",py:"Méi shénme dàbùliǎo de."}
+]},
+{title:"Wegbeschreibung & Orientierung", sentences:[
+  {de:"Entschuldigung, wo ist...?",cn:"请问，……在哪里？",py:"Qǐngwèn, ... zài nǎlǐ?"},
+  {de:"Gehen Sie geradeaus.",cn:"一直走。",py:"Yìzhí zǒu."},
+  {de:"Biegen Sie links ab.",cn:"往左拐。",py:"Wǎng zuǒ guǎi."},
+  {de:"Biegen Sie rechts ab.",cn:"往右拐。",py:"Wǎng yòu guǎi."},
+  {de:"Es ist auf der linken Seite.",cn:"在左边。",py:"Zài zuǒbiān."},
+  {de:"Es ist auf der rechten Seite.",cn:"在右边。",py:"Zài yòubiān."},
+  {de:"Es ist ganz in der Nähe.",cn:"很近。",py:"Hěn jìn."},
+  {de:"Es ist ziemlich weit.",cn:"有点远。",py:"Yǒudiǎn yuǎn."},
+  {de:"Können Sie mir das auf der Karte zeigen?",cn:"可以在地图上给我看看吗？",py:"Kěyǐ zài dìtú shàng gěi wǒ kànkan ma?"},
+  {de:"Wie heißt diese Straße?",cn:"这条街叫什么名字？",py:"Zhè tiáo jiē jiào shénme míngzi?"},
+  {de:"Ich suche diese Adresse.",cn:"我在找这个地址。",py:"Wǒ zài zhǎo zhège dìzhǐ."},
+  {de:"Gibt es hier in der Nähe eine Bank?",cn:"这附近有银行吗？",py:"Zhè fùjìn yǒu yínháng ma?"},
+  {de:"Wo ist der Eingang?",cn:"入口在哪里？",py:"Rùkǒu zài nǎlǐ?"},
+  {de:"Wo ist der Ausgang?",cn:"出口在哪里？",py:"Chūkǒu zài nǎlǐ?"},
+  {de:"An der Ampel abbiegen.",cn:"在红绿灯那里拐弯。",py:"Zài hónglǜdēng nàlǐ guǎiwān."},
+  {de:"Es ist neben der Bank.",cn:"在银行旁边。",py:"Zài yínháng pángbiān."},
+  {de:"Es ist gegenüber dem Hotel.",cn:"在酒店对面。",py:"Zài jiǔdiàn duìmiàn."},
+  {de:"Kann ich zu Fuß dorthin gehen?",cn:"可以走路去吗？",py:"Kěyǐ zǒulù qù ma?"},
+  {de:"Ich brauche einen Stadtplan.",cn:"我需要一张地图。",py:"Wǒ xūyào yì zhāng dìtú."},
+  {de:"Vielen Dank für die Wegbeschreibung.",cn:"谢谢你告诉我路怎么走。",py:"Xièxie nǐ gàosu wǒ lù zěnme zǒu."},
+  {de:"Ich habe es gefunden!",cn:"我找到了！",py:"Wǒ zhǎodào le!"},
+  {de:"Wo befindet sich der nächste Bahnhof?",cn:"最近的火车站在哪里？",py:"Zuìjìn de huǒchēzhàn zài nǎlǐ?"},
+  {de:"Nach links, dann rechts.",cn:"先左转，再右转。",py:"Xiān zuǒ zhuǎn, zài yòu zhuǎn."},
+  {de:"Es ist im zweiten Stock.",cn:"在二楼。",py:"Zài èr lóu."},
+  {de:"Es ist um die Ecke.",cn:"就在拐角处。",py:"Jiù zài guǎijiǎo chù."},
+  {de:"Ich bin hier fremd.",cn:"我不是本地人。",py:"Wǒ bú shì běndìrén."},
+  {de:"Können Sie mich begleiten?",cn:"你能陪我去吗？",py:"Nǐ néng péi wǒ qù ma?"},
+  {de:"Wie weit ist es zu Fuß?",cn:"走路要多久？",py:"Zǒulù yào duō jiǔ?"},
+  {de:"Ist es in dieser Richtung?",cn:"是这个方向吗？",py:"Shì zhège fāngxiàng ma?"},
+  {de:"Ich bin auf der falschen Straße.",cn:"我走错路了。",py:"Wǒ zǒu cuò lù le."},
+  {de:"Wo ist das Stadtzentrum?",cn:"市中心在哪里？",py:"Shì zhōngxīn zài nǎlǐ?"},
+  {de:"Gibt es hier eine öffentliche Toilette?",cn:"这里有公共厕所吗？",py:"Zhèlǐ yǒu gōnggòng cèsuǒ ma?"},
+  {de:"Die Adresse steht hier.",cn:"地址写在这里。",py:"Dìzhǐ xiě zài zhèlǐ."},
+  {de:"Können Sie mir das zeigen?",cn:"可以指给我看吗？",py:"Kěyǐ zhǐ gěi wǒ kàn ma?"},
+  {de:"Vielen Dank, jetzt weiß ich, wo es ist.",cn:"谢谢，现在我知道在哪儿了。",py:"Xièxie, xiànzài wǒ zhīdào zài nǎr le."}
+]}
+];
+const SENTENCES = [];
+THEMES.forEach((theme, wIdx) => {
+  theme.sentences.forEach((s, i) => {
+    const day = wIdx*7 + Math.floor(i/5) + 1;
+    SENTENCES.push({
+      id: wIdx+'-'+i,
+      day: day,
+      week: wIdx+1,
+      theme: theme.title,
+      de: s.de, cn: s.cn, py: s.py
+    });
+  });
+});
+const TOTAL_DAYS = 56;
+function sentencesForDay(d){ return SENTENCES.filter(s=>s.day===d); }
+
+/* ============ STATE / STORAGE ============ */
+const STORAGE_KEY = 'lernapp-state-v1';
+let STATE = null;
+
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function addDaysISO(iso, n){
+  const [y,m,d] = iso.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  dt.setDate(dt.getDate()+n);
+  return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+}
+function diffDaysISO(a,b){
+  const [ay,am,ad]=a.split('-').map(Number);
+  const [by,bm,bd]=b.split('-').map(Number);
+  const da=new Date(ay,am-1,ad), db=new Date(by,bm-1,bd);
+  return Math.round((da-db)/86400000);
+}
+function defaultState(){
+  return {
+    startDate: addDaysISO(todayISO(),1),
+    dayProgress: {},      // {1: {forwardDone:true,reverseDone:true,completedAt:iso}}
+    sentenceStats: {},    // {id: {correct:n, wrong:n}}
+    testHistory: []       // [{date, day, score, total}]
+  };
+}
+const HAS_CLAUDE_STORAGE = (typeof window!=='undefined' && !!window.storage);
+
+async function loadState(){
+  try{
+    if(HAS_CLAUDE_STORAGE){
+      const res = await window.storage.get(STORAGE_KEY, false);
+      if(res && res.value){ STATE = JSON.parse(res.value); return; }
+    } else {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){ STATE = JSON.parse(raw); return; }
+    }
+  }catch(e){ /* not found, fall through to default */ }
+  STATE = defaultState();
+  await saveState();
+}
+async function saveState(){
+  try{
+    if(HAS_CLAUDE_STORAGE){
+      await window.storage.set(STORAGE_KEY, JSON.stringify(STATE), false);
+    } else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+    }
+  }catch(e){ console.error('Speichern fehlgeschlagen', e); }
+}
+
+function startTestNow(){
+  STATE.startDate = todayISO();
+  saveState();
+  render();
+}
+let confirmState = null; // 'reset' | null
+function resetApp(){
+  confirmState = 'reset';
+  render();
+}
+function cancelConfirm(){
+  confirmState = null;
+  render();
+}
+function doResetConfirmed(){
+  STATE = defaultState();
+  saveState();
+  confirmState = null;
+  quiz = null;
+  sessionStep = null;
+  reviewDay = null;
+  setTab('heute');
+}
+
+function currentDayNumber(){
+  const diff = diffDaysISO(todayISO(), STATE.startDate);
+  return diff + 1;
+}
+function clampedDay(){
+  const n = currentDayNumber();
+  if(n < 1) return 0;
+  return Math.min(n, TOTAL_DAYS);
+}
+
+/* ============ SPACED REPETITION (leichtes Leitner-System) ============ */
+// Box 1: täglich, Box 2: alle 2 Tage, Box 3: alle 4 Tage, Box 4: alle 7 Tage, Box 5: alle 14 Tage
+const SRS_INTERVALS = {1:1, 2:2, 3:4, 4:7, 5:14};
+function ensureStat(id){
+  if(!STATE.sentenceStats[id]){
+    STATE.sentenceStats[id] = {correct:0, wrong:0, box:1, nextReview: todayISO()};
+  }
+  return STATE.sentenceStats[id];
+}
+function isDue(id){
+  const st = STATE.sentenceStats[id];
+  if(!st || !st.nextReview) return true;
+  return st.nextReview <= todayISO();
+}
+function updateSRS(id, correct){
+  const st = ensureStat(id);
+  if(correct){ st.correct++; st.box = Math.min(5, (st.box||1)+1); }
+  else { st.wrong++; st.box = 1; }
+  st.nextReview = addDaysISO(todayISO(), SRS_INTERVALS[st.box]);
+}
+
+/* ============ STREAK ============ */
+function computeStreak(){
+  const day = clampedDay();
+  if(day < 1) return 0;
+  const todayProg = STATE.dayProgress[day];
+  const todayDone = todayProg && todayProg.forwardDone && todayProg.reverseDone;
+  let start = todayDone ? day : day-1;
+  let streak = 0;
+  for(let d=start; d>=1; d--){
+    const p = STATE.dayProgress[d];
+    if(p && p.forwardDone && p.reverseDone){ streak++; } else break;
+  }
+  return streak;
+}
+
+/* ============ SPEECH ============ */
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.85;
+    const voices = window.speechSynthesis.getVoices();
+    const zh = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+    if(zh) u.voice = zh;
+    window.speechSynthesis.speak(u);
+  }catch(e){ console.error(e); }
+}
+function playBtn(cnText, size){
+  const cls = size==='sm' ? 'btn-play' : 'btn-play';
+  return '<button class="'+cls+'" onclick="speak(\''+cnText.replace(/'/g,"\\'")+'\')" aria-label="Anhören" style="'+(size==='sm'?'width:40px;height:40px;font-size:16px;':'')+'">&#9658;</button>';
+}
+
+/* ============ MIKROFON / AUSSPRACHE-CHECK ============ */
+let activeRecognition = null;
+let micSeq = 0;
+function nextMicId(){ micSeq++; return 'mic-'+micSeq; }
+function micButtonHTML(cnText){
+  const id = nextMicId();
+  const esc = cnText.replace(/'/g,"\\'");
+  return '<div class="mic-row">'+
+      '<button class="btn-mic" id="'+id+'-btn" onclick="startRecognition(\''+esc+'\',\''+id+'\')">🎤 Nachsprechen</button>'+
+      '<div class="mic-feedback" id="'+id+'"></div>'+
+    '</div>';
+}
+function normalizeCn(s){
+  return (s||'').replace(/[，。！？、；：""''（）()\s.,!?;:'"]/g,'').trim();
+}
+function levenshtein(a,b){
+  const m=a.length, n=b.length;
+  const dp = [];
+  for(let i=0;i<=m;i++){ dp.push(new Array(n+1).fill(0)); dp[i][0]=i; }
+  for(let j=0;j<=n;j++) dp[0][j]=j;
+  for(let i=1;i<=m;i++){
+    for(let j=1;j<=n;j++){
+      dp[i][j] = a[i-1]===b[j-1] ? dp[i-1][j-1] : 1+Math.min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]);
+    }
+  }
+  return dp[m][n];
+}
+function similarityScore(a,b){
+  if(a.length===0 || b.length===0) return 0;
+  return 1 - levenshtein(a,b)/Math.max(a.length,b.length);
+}
+function startRecognition(targetCn, id){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const fbEl = document.getElementById(id);
+  const btnEl = document.getElementById(id+'-btn');
+  if(!SR){
+    if(fbEl) fbEl.innerHTML = '<div class="mic-msg warn">Dieser Browser unterstützt keine Spracherkennung. Probiere Chrome oder Samsung Internet.</div>';
+    return;
+  }
+  if(activeRecognition){ try{ activeRecognition.stop(); }catch(e){} }
+  let rec;
+  try{ rec = new SR(); }catch(e){
+    if(fbEl) fbEl.innerHTML = '<div class="mic-msg warn">Spracherkennung konnte nicht gestartet werden.</div>';
+    return;
+  }
+  rec.lang = 'zh-CN';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  activeRecognition = rec;
+  if(btnEl){ btnEl.disabled = true; btnEl.textContent = '🎙️ Hört zu…'; }
+  if(fbEl) fbEl.innerHTML = '';
+  rec.onresult = function(e){
+    const transcript = e.results[0][0].transcript;
+    const score = similarityScore(normalizeCn(transcript), normalizeCn(targetCn));
+    let verdict, cls;
+    if(score>=0.8){ verdict='👍 Klingt gut!'; cls='good'; }
+    else if(score>=0.45){ verdict='🤔 Fast — noch einmal versuchen'; cls='mid'; }
+    else { verdict='🔁 Nochmal versuchen'; cls='bad'; }
+    if(fbEl) fbEl.innerHTML = '<div class="mic-msg '+cls+'">'+verdict+'</div><div class="mic-heard">Erkannt: '+transcript+'</div>';
+  };
+  rec.onerror = function(e){
+    let msg = 'Spracherkennung fehlgeschlagen.';
+    if(e.error==='not-allowed' || e.error==='permission-denied') msg='Mikrofonzugriff wurde nicht erlaubt. Bitte in den Browser-Einstellungen freigeben.';
+    else if(e.error==='no-speech') msg='Ich habe nichts gehört. Versuch es nochmal.';
+    else if(e.error==='service-not-allowed' || e.error==='network' || e.error==='audio-capture') msg='Spracherkennung ist in dieser Umgebung gerade nicht verfügbar.';
+    if(fbEl) fbEl.innerHTML = '<div class="mic-msg warn">'+msg+'</div>';
+  };
+  rec.onend = function(){
+    if(btnEl){ btnEl.disabled = false; btnEl.textContent = '🎤 Nachsprechen'; }
+    activeRecognition = null;
+  };
+  try{ rec.start(); }
+  catch(e){
+    if(fbEl) fbEl.innerHTML = '<div class="mic-msg warn">Mikrofon konnte nicht gestartet werden.</div>';
+    if(btnEl){ btnEl.disabled = false; btnEl.textContent = '🎤 Nachsprechen'; }
+  }
+}
+
+/* ============ BRUSH DIVIDER SVG ============ */
+function brushSvg(){
+  return '<svg class="divider-svg" viewBox="0 0 300 8" preserveAspectRatio="none"><path d="M2,4 C60,1 120,7 150,4 C180,1 240,7 298,4" stroke="#1F3A5F" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
+}
+
+/* ============ APP STATE (UI) ============ */
+let currentTab = 'heute';
+let sessionStep = null; // {phase:'forward'|'reverse', idx:0..2, revealed:false}
+let sessionSentences = [];
+let quiz = null; // {items:[{sentence,direction}], idx, score, revealed, results:[]}
+let reviewDay = null; // for modal
+
+function setTab(tab){
+  currentTab = tab;
+  quiz = null;
+  sessionStep = null;
+  render();
+}
+
+/* ============ RENDER: HEADER ============ */
+function renderHeader(){
+  const box = document.getElementById('daycount-box');
+  const d = clampedDay();
+  if(currentDayNumber() < 1){
+    box.innerHTML = '<div class="num">—</div><div class="lbl">Start bald</div>';
+  } else {
+    const streak = computeStreak();
+    box.innerHTML = '<div class="num">Tag '+d+'</div><div class="lbl">von '+TOTAL_DAYS+'</div>'+
+      (streak>0 ? '<div class="streak-badge">🔥 '+streak+' Tage Serie</div>' : '');
+  }
+  document.querySelectorAll('nav.tabs button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.tab===currentTab);
+  });
+}
+
+/* ============ RENDER: MAIN ROUTER ============ */
+function render(){
+  micSeq = 0;
+  renderHeader();
+  const main = document.getElementById('main');
+  if(currentDayNumber() < 1){
+    main.innerHTML = renderWaiting();
+    return;
+  }
+  if(currentTab==='heute') main.innerHTML = renderHeute();
+  else if(currentTab==='test') main.innerHTML = renderTestTab();
+  else main.innerHTML = renderFortschritt();
+
+  if(reviewDay){
+    renderReviewModal();
+  }
+  if(confirmState){
+    renderConfirmModal();
+  }
+}
+
+function renderConfirmModal(){
+  const main = document.getElementById('main');
+  let title, message, confirmLabel, confirmAction;
+  if(confirmState==='reset'){
+    title = 'App zurücksetzen?';
+    message = 'Dein gesamter Fortschritt (gelernte Tage, Teststatistik, Wiederholungsplan) geht verloren. Das Programm startet danach wieder ganz von vorn ab morgen früh.';
+    confirmLabel = 'Ja, zurücksetzen';
+    confirmAction = 'doResetConfirmed()';
+  }
+  const html = '<div class="modal-backdrop" onclick="if(event.target===this) cancelConfirm()">'+
+    '<div class="modal-sheet" style="max-width:420px;border-radius:20px;">'+
+      '<h2 class="section-title">'+title+'</h2>'+
+      '<p class="muted">'+message+'</p>'+
+      '<div class="row" style="justify-content:flex-end;gap:10px;margin-top:10px;">'+
+        '<button class="btn btn-outline" onclick="cancelConfirm()">Abbrechen</button>'+
+        '<button class="btn btn-accent" onclick="'+confirmAction+'">'+confirmLabel+'</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+  main.insertAdjacentHTML('beforeend', html);
+}
+
+/* ============ WAITING SCREEN ============ */
+function renderWaiting(){
+  const start = STATE.startDate;
+  const d = new Date(start+'T00:00:00');
+  const dateStr = d.toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'long'});
+  return '<div class="waiting-wrap">'+
+    '<div class="big-seal serif">早</div>'+
+    '<h2 class="section-title" style="text-align:center;">Es geht bald los!</h2>'+
+    '<p class="muted">Dein 8-Wochen-Programm startet am <strong style="color:var(--ink)">'+dateStr+'</strong>.<br>Komm morgen früh wieder für deine ersten 5 Sätze.</p>'+
+    '<div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--line);">'+
+      '<p class="muted" style="font-size:12px;">Möchtest du die App jetzt schon ausprobieren?</p>'+
+      '<button class="btn btn-outline" onclick="startTestNow()">Jetzt zum Testen freischalten</button>'+
+    '</div>'+
+    '</div>';
+}
+
+/* ============ HEUTE TAB ============ */
+function renderHeute(){
+  const day = clampedDay();
+  const finished = currentDayNumber() > TOTAL_DAYS;
+  const daySents = sentencesForDay(day);
+  const prog = STATE.dayProgress[day] || {};
+
+  if(finished){
+    return '<div class="card center">'+
+      '<div class="seal" style="margin:0 auto 16px auto;">完</div>'+
+      '<h2 class="section-title">Programm abgeschlossen!</h2>'+
+      '<p class="muted">Du hast alle 56 Tage geschafft. Nutze weiterhin den Test-Tab und den Fortschritt, um alle Sätze zu wiederholen.</p>'+
+      '</div>';
+  }
+
+  if(prog.forwardDone && prog.reverseDone){
+    const testedToday = STATE.testHistory.some(t=>t.date===todayISO());
+    const streak = computeStreak();
+    return '<div class="card center">'+
+      '<div class="seal" style="margin:0 auto 16px auto;">'+day+'</div>'+
+      '<h2 class="section-title">Tag '+day+' erledigt!</h2>'+
+      '<p class="muted">Du hast heute 5 neue Sätze gelernt — vorwärts und rückwärts. '+(streak>0?'🔥 '+streak+' Tage Serie! ':'')+(testedToday?'Du hast heute auch schon den Test gemacht. 太棒了！':'Mach jetzt noch den Tages-Test über alle fälligen Sätze.')+'</p>'+
+      (testedToday?'':'<button class="btn btn-accent" onclick="setTab(\'test\')">Zum Test →</button>')+
+      '</div>'+
+      renderTodayReview(daySents);
+  }
+
+  if(!sessionStep){
+    sessionStep = {phase:'forward', idx:0, revealed:false};
+  }
+  return renderSessionCard(daySents, day);
+}
+
+function renderTodayReview(daySents){
+  let html = '<div style="margin-top:18px;"><h2 class="section-title">Heutige Sätze</h2>';
+  daySents.forEach(s=>{
+    html += '<div class="card" style="margin-bottom:12px;">'+
+      '<div class="eyebrow"><span class="dot"></span>'+s.theme+'</div>'+
+      '<div class="de-text">'+s.de+'</div>'+
+      brushSvg()+
+      '<div class="row between">'+
+        '<div><div class="cn-text" style="font-size:24px;margin:0;">'+s.cn+'</div><div class="pinyin-text" style="margin:0;">'+s.py+'</div></div>'+
+        playBtn(s.cn,'sm')+
+      '</div>'+
+      micButtonHTML(s.cn)+
+    '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function renderSessionCard(daySents, day){
+  const total = 10;
+  const stepNum = sessionStep.phase==='forward' ? sessionStep.idx : 5+sessionStep.idx;
+  let dots = '<div class="dots">';
+  for(let i=0;i<total;i++){
+    dots += '<div class="d '+(i<stepNum?'done':(i===stepNum?'now':''))+'"></div>';
+  }
+  dots += '</div>';
+
+  const s = daySents[sessionStep.idx];
+  const isForward = sessionStep.phase==='forward';
+
+  let body = '';
+  if(isForward){
+    body += '<div class="eyebrow"><span class="dot"></span>'+s.theme+' &middot; Vorwärts</div>';
+    body += '<div class="de-text">'+s.de+'</div>';
+    if(!sessionStep.revealed){
+      body += '<div style="margin-top:20px;"><button class="btn btn-accent" onclick="revealCard()">Übersetzung anzeigen</button></div>';
+    } else {
+      body += brushSvg();
+      body += '<div class="row between">'+
+        '<div><div class="cn-text">'+s.cn+'</div><div class="pinyin-text">'+s.py+'</div></div>'+
+        playBtn(s.cn)+
+      '</div>';
+      body += micButtonHTML(s.cn);
+      body += '<div style="margin-top:20px;" class="row end"><button class="btn btn-primary" onclick="nextCard()">Weiter →</button></div>';
+    }
+  } else {
+    body += '<div class="eyebrow"><span class="dot"></span>'+s.theme+' &middot; Rückwärts &middot; Hör zu und errate die Bedeutung</div>';
+    body += '<div class="row" style="justify-content:center;margin:10px 0 6px 0;">'+playBtn(s.cn)+'</div>';
+    body += '<div class="pinyin-text center" style="font-size:22px;">'+s.py+'</div>';
+    if(!sessionStep.revealed){
+      body += '<div class="center" style="margin-top:20px;"><button class="btn btn-accent" onclick="revealCard()">Antwort anzeigen</button></div>';
+    } else {
+      body += brushSvg();
+      body += '<div class="center"><div class="cn-text">'+s.cn+'</div><div class="de-text" style="font-size:20px;">'+s.de+'</div></div>';
+      body += micButtonHTML(s.cn);
+      body += '<div style="margin-top:20px;" class="row end"><button class="btn btn-primary" onclick="nextCard()">Weiter →</button></div>';
+    }
+  }
+
+  return dots + '<div class="card">'+body+'</div>';
+}
+
+function revealCard(){
+  sessionStep.revealed = true;
+  render();
+}
+function nextCard(){
+  const day = clampedDay();
+  if(sessionStep.phase==='forward'){
+    if(sessionStep.idx<4){
+      sessionStep = {phase:'forward', idx:sessionStep.idx+1, revealed:false};
+    } else {
+      sessionStep = {phase:'reverse', idx:0, revealed:false};
+    }
+  } else {
+    if(sessionStep.idx<4){
+      sessionStep = {phase:'reverse', idx:sessionStep.idx+1, revealed:false};
+    } else {
+      if(!STATE.dayProgress[day]) STATE.dayProgress[day] = {};
+      STATE.dayProgress[day].forwardDone = true;
+      STATE.dayProgress[day].reverseDone = true;
+      STATE.dayProgress[day].completedAt = new Date().toISOString();
+      saveState();
+      sessionStep = null;
+    }
+  }
+  render();
+}
+
+/* ============ TEST TAB ============ */
+function renderTestTab(){
+  const day = clampedDay();
+  const available = SENTENCES.filter(s=>s.day<=day);
+  if(available.length===0){
+    return '<div class="card center"><p class="muted">Noch keine Sätze zum Testen.</p></div>';
+  }
+
+  if(!quiz){
+    const due = available.filter(s=>isDue(s.id));
+    let html = '<div class="card center">';
+    if(due.length>0){
+      html += '<h2 class="section-title">Fällige Wiederholung</h2>'+
+        '<p class="muted">'+due.length+' von '+available.length+' gelernten Sätzen sind heute nach dem Wiederholungsplan fällig. Sätze, die du gut kannst, kommen seltener dran — Sätze, die du noch übst, häufiger.</p>'+
+        '<button class="btn btn-accent" onclick="startQuiz(true)">Fällige Sätze testen ('+due.length+')</button>';
+    } else {
+      html += '<h2 class="section-title">Alles wiederholt!</h2>'+
+        '<p class="muted">Für heute ist nichts mehr fällig. Du kannst trotzdem freiwillig alle '+available.length+' bisher gelernten Sätze durchgehen.</p>';
+    }
+    html += '<div style="margin-top:'+(due.length>0?'10px':'0')+';"><button class="btn btn-outline" onclick="startQuiz(false)">Alle '+available.length+' Sätze wiederholen</button></div>'+
+    '</div>';
+    return html + renderTestHistoryMini();
+  }
+
+  if(quiz.idx >= quiz.items.length){
+    return renderQuizResult();
+  }
+
+  return renderQuizCard();
+}
+
+function renderTestHistoryMini(){
+  if(STATE.testHistory.length===0) return '';
+  const last = STATE.testHistory.slice(-5).reverse();
+  let html = '<div style="margin-top:24px;"><h2 class="section-title">Letzte Tests</h2>';
+  last.forEach(t=>{
+    const pct = Math.round(100*t.score/t.total);
+    html += '<div style="margin-bottom:10px;">'+
+      '<div class="row between" style="margin-bottom:4px;"><span class="muted" style="font-size:12px;">'+t.date+' &middot; Tag '+t.day+'</span><span style="font-size:12px;font-weight:600;">'+t.score+'/'+t.total+'</span></div>'+
+      '<div class="theme-bar-track"><div class="theme-bar-fill" style="width:'+pct+'%;"></div></div>'+
+    '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function startQuiz(dueOnly){
+  const day = clampedDay();
+  let pool = SENTENCES.filter(s=>s.day<=day);
+  if(dueOnly) pool = pool.filter(s=>isDue(s.id));
+  const available = shuffle(pool);
+  quiz = {
+    items: available.map(s=>({sentence:s, direction: Math.random()<0.5?'de-cn':'cn-de'})),
+    idx: 0,
+    revealed: false,
+    results: []
+  };
+  render();
+}
+function renderQuizCard(){
+  const item = quiz.items[quiz.idx];
+  const s = item.sentence;
+  const total = quiz.items.length;
+  let body = '<div class="eyebrow"><span class="dot"></span>Frage '+(quiz.idx+1)+' / '+total+' &middot; '+s.theme+'</div>';
+
+  if(item.direction==='de-cn'){
+    body += '<div class="de-text">'+s.de+'</div>';
+    if(!quiz.revealed){
+      body += '<div style="margin-top:20px;"><button class="btn btn-accent" onclick="revealQuiz()">Antwort anzeigen</button></div>';
+    } else {
+      body += brushSvg();
+      body += '<div class="row between"><div><div class="cn-text">'+s.cn+'</div><div class="pinyin-text">'+s.py+'</div></div>'+playBtn(s.cn)+'</div>';
+      body += micButtonHTML(s.cn);
+      body += renderRateButtons();
+    }
+  } else {
+    body += '<div class="row" style="justify-content:center;margin:10px 0 6px 0;">'+playBtn(s.cn)+'</div>';
+    body += '<div class="pinyin-text center" style="font-size:22px;">'+s.py+'</div>';
+    if(!quiz.revealed){
+      body += '<div class="center" style="margin-top:20px;"><button class="btn btn-accent" onclick="revealQuiz()">Antwort anzeigen</button></div>';
+    } else {
+      body += brushSvg();
+      body += '<div class="center"><div class="cn-text">'+s.cn+'</div><div class="de-text" style="font-size:20px;">'+s.de+'</div></div>';
+      body += micButtonHTML(s.cn);
+      body += renderRateButtons();
+    }
+  }
+
+  const pct = Math.round(100*quiz.idx/total);
+  return '<div class="theme-bar-track" style="margin-bottom:16px;"><div class="theme-bar-fill" style="width:'+pct+'%;"></div></div>'+
+    '<div class="card">'+body+'</div>';
+}
+function renderRateButtons(){
+  return '<div class="row" style="margin-top:22px;justify-content:center;gap:16px;">'+
+    '<button class="btn btn-outline" style="border-color:var(--accent);color:var(--accent);" onclick="rateQuiz(false)">Wusste ich nicht</button>'+
+    '<button class="btn btn-primary" style="background:var(--green);" onclick="rateQuiz(true)">Wusste ich ✓</button>'+
+  '</div>';
+}
+function revealQuiz(){ quiz.revealed = true; render(); }
+function rateQuiz(correct){
+  const item = quiz.items[quiz.idx];
+  quiz.results.push({sentence:item.sentence, correct});
+  updateSRS(item.sentence.id, correct);
+  quiz.idx++;
+  quiz.revealed = false;
+  if(quiz.idx>=quiz.items.length){
+    const day = clampedDay();
+    const score = quiz.results.filter(r=>r.correct).length;
+    STATE.testHistory.push({date:todayISO(), day:day, score:score, total:quiz.results.length});
+    saveState();
+  }
+  render();
+}
+function renderQuizResult(){
+  const score = quiz.results.filter(r=>r.correct).length;
+  const total = quiz.results.length;
+  const pct = Math.round(100*score/total);
+  const wrong = quiz.results.filter(r=>!r.correct);
+  let html = '<div class="card center">'+
+    '<div class="seal" style="margin:0 auto 16px auto;">'+pct+'%</div>'+
+    '<h2 class="section-title">Test beendet</h2>'+
+    '<p class="muted">'+score+' von '+total+' Sätzen richtig gewusst.</p>'+
+    '<div class="row" style="justify-content:center;gap:12px;">'+
+      '<button class="btn btn-outline" onclick="quiz=null;render();">Fertig</button>'+
+      '<button class="btn btn-accent" onclick="startQuiz()">Nochmal testen</button>'+
+    '</div>'+
+  '</div>';
+  if(wrong.length>0){
+    html += '<div class="card" style="margin-top:16px;">'+
+      '<h2 class="section-title" style="font-size:16px;">Zum Wiederholen ('+wrong.length+')</h2>';
+    wrong.forEach(r=>{
+      const s = r.sentence;
+      html += '<div class="result-item">'+
+        '<span class="mark">🔴</span>'+
+        '<div class="txt"><div class="d">'+s.de+'</div><div class="c">'+s.cn+' &middot; <span style="font-style:italic;font-weight:400;">'+s.py+'</span></div></div>'+
+        playBtn(s.cn,'sm')+
+      '</div>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+/* ============ FORTSCHRITT TAB ============ */
+function renderFortschritt(){
+  const day = clampedDay();
+  const daysDone = Object.keys(STATE.dayProgress).filter(k=>STATE.dayProgress[k].forwardDone && STATE.dayProgress[k].reverseDone).length;
+  const sentencesLearned = daysDone*5;
+  let totalCorrect=0, totalAttempts=0;
+  Object.values(STATE.sentenceStats).forEach(st=>{
+    totalCorrect += st.correct; totalAttempts += st.correct+st.wrong;
+  });
+  const accuracy = totalAttempts>0 ? Math.round(100*totalCorrect/totalAttempts) : null;
+  const streak = computeStreak();
+
+  let html = '<div class="stat-grid">'+
+    '<div class="stat-box"><div class="n">'+daysDone+'/'+TOTAL_DAYS+'</div><div class="l">Tage geschafft</div></div>'+
+    '<div class="stat-box"><div class="n">'+sentencesLearned+'</div><div class="l">Sätze gelernt</div></div>'+
+    '<div class="stat-box"><div class="n">'+(accuracy===null?'—':accuracy+'%')+'</div><div class="l">Testgenauigkeit</div></div>'+
+    '<div class="stat-box"><div class="n">🔥 '+streak+'</div><div class="l">Serie (Tage)</div></div>'+
+  '</div>';
+
+  html += '<h2 class="section-title">Nach Themenblock</h2>';
+  THEMES.forEach(theme=>{
+    const ids = SENTENCES.filter(s=>s.theme===theme.title).map(s=>s.id);
+    let c=0,w=0;
+    ids.forEach(id=>{ const st=STATE.sentenceStats[id]; if(st){c+=st.correct;w+=st.wrong;} });
+    const pct = (c+w)>0 ? Math.round(100*c/(c+w)) : null;
+    html += '<div class="theme-bar-row">'+
+      '<div class="name">'+theme.title+'</div>'+
+      '<div class="theme-bar-track"><div class="theme-bar-fill" style="width:'+(pct||0)+'%;"></div></div>'+
+      '<div class="theme-bar-pct">'+(pct===null?'—':pct+'%')+'</div>'+
+    '</div>';
+  });
+
+  html += '<h2 class="section-title" style="margin-top:28px;">Kalender</h2><p class="muted" style="margin-top:-10px;">Tippe auf einen freigeschalteten Tag, um die Sätze zu wiederholen.</p>';
+  for(let w=0; w<8; w++){
+    html += '<div class="week-label">Woche '+(w+1)+' &middot; '+THEMES[w].title+'</div><div class="cal-grid">';
+    for(let i=0;i<7;i++){
+      const d = w*7+i+1;
+      const prog = STATE.dayProgress[d];
+      const done = prog && prog.forwardDone && prog.reverseDone;
+      const locked = d > day;
+      const isToday = d === day && currentDayNumber()>=1 && currentDayNumber()<=TOTAL_DAYS;
+      let cls = 'cal-cell';
+      if(locked) cls += ' locked';
+      else if(done) cls += ' done';
+      else cls += ' avail';
+      if(isToday) cls += ' today';
+      html += '<div class="'+cls+'" '+(locked?'':'onclick="openReview('+d+')"')+'>'+(locked?'🔒':d)+'</div>';
+    }
+    html += '</div>';
+  }
+
+  html += renderTestHistoryMini();
+  html += '<div style="margin-top:32px;padding-top:16px;border-top:1px solid var(--line);text-align:center;">'+
+    '<button class="btn btn-ghost" style="text-decoration:underline;font-size:12px;" onclick="resetApp()">App komplett zurücksetzen</button>'+
+    '</div>';
+  return html;
+}
+
+function openReview(d){
+  reviewDay = d;
+  render();
+}
+function closeReview(){
+  reviewDay = null;
+  render();
+}
+function renderReviewModal(){
+  const main = document.getElementById('main');
+  const sents = sentencesForDay(reviewDay);
+  let html = '<div class="modal-backdrop" onclick="if(event.target===this) closeReview()">'+
+    '<div class="modal-sheet">'+
+    '<div class="row between" style="margin-bottom:16px;"><h2 class="section-title" style="margin:0;">Tag '+reviewDay+'</h2><button class="btn btn-ghost" onclick="closeReview()">Schließen ✕</button></div>';
+  sents.forEach(s=>{
+    html += '<div class="card" style="margin-bottom:12px;">'+
+      '<div class="eyebrow"><span class="dot"></span>'+s.theme+'</div>'+
+      '<div class="de-text">'+s.de+'</div>'+brushSvg()+
+      '<div class="row between"><div><div class="cn-text" style="font-size:24px;margin:0;">'+s.cn+'</div><div class="pinyin-text" style="margin:0;">'+s.py+'</div></div>'+playBtn(s.cn,'sm')+'</div>'+
+      micButtonHTML(s.cn)+
+    '</div>';
+  });
+  html += '</div></div>';
+  main.insertAdjacentHTML('beforeend', html);
+}
+
+/* ============ INIT ============ */
+(async function init(){
+  if('speechSynthesis' in window){
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = ()=>{};
+  }
+  await loadState();
+  render();
+})();
+</script>
+</body>
+</html>
